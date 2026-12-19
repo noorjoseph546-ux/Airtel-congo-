@@ -3,134 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Airtel DRC - 25 Ans Ensemble</title>
+<title>Christmas Offers - Claim Your Gift</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-  body { min-height: 100vh; background: #0a0a0a; overflow-x: hidden; }
-  .ann-root {
-    position: relative; min-height: 100vh;
-    background: linear-gradient(135deg, #1a0000 0%, #2d0000 40%, #1a0505 100%);
-    overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 20px;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { min-height: 100vh; background: #0a0a1a; font-family: 'DM Sans', 'Segoe UI', Roboto, Arial, sans-serif; }
+
+  .xmas-container {
+    min-height: 100vh; display: flex; flex-direction: column;
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0d0d2b 40%, #06061a 100%);
+    max-width: 480px; margin: 0 auto; position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5); overflow: hidden;
   }
-  .ann-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; pointer-events: none; }
-  .ann-blob-1 { width: 400px; height: 400px; background: #e30613; top: -100px; left: -100px; animation: float 8s ease-in-out infinite; }
-  .ann-blob-2 { width: 350px; height: 350px; background: #ffcc00; bottom: -80px; right: -80px; animation: float 10s ease-in-out infinite reverse; opacity: 0.3; }
-  .ann-blob-3 { width: 300px; height: 300px; background: #e30613; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: float 12s ease-in-out infinite; opacity: 0.2; }
+  .xmas-container::before, .xmas-container::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .xmas-container::before { width: 300px; height: 300px; background: #e30613; top: -100px; left: -100px; opacity: 0.3; animation: float 8s ease-in-out infinite; }
+  .xmas-container::after { width: 250px; height: 250px; background: #ffd700; bottom: -80px; right: -80px; opacity: 0.2; animation: float 10s ease-in-out infinite reverse; }
   @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.1); } }
-  .ann-confetti-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .ann-inner { position: relative; z-index: 10; width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-  .ann-logo-bar { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
-  .ann-logo { height: 32px; width: auto; filter: brightness(0) invert(1); }
-  .ann-logo-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.2); }
-  .ann-25-badge { color: #ffcc00; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
-  .ann-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .ann-anniversary-ring {
-    width: 110px; height: 110px; border-radius: 50%;
-    background: conic-gradient(from 0deg, #e30613, #ffcc00, #e30613, #ffcc00, #e30613);
+
+  /* Falling stars + snow */
+  .xmas-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .star { position: absolute; top: -10px; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 6px 1px rgba(255,255,255,0.8); animation: starFall linear infinite; }
+  .star::before { content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent); transform: translate(-50%,-50%) rotate(-45deg); transform-origin: left center; }
+  .star.gold { background: #ffd700; box-shadow: 0 0 8px 2px rgba(255,215,0,0.8); }
+  .star.gold::before { background: linear-gradient(90deg, rgba(255,215,0,0.8), transparent); }
+  .star.red { background: #ff6b6b; box-shadow: 0 0 8px 2px rgba(255,107,107,0.7); }
+  .star.red::before { background: linear-gradient(90deg, rgba(255,107,107,0.7), transparent); }
+  .star.big { width: 4px; height: 4px; }
+  @keyframes starFall { 0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(105vh) translateX(80px) rotate(360deg); opacity: 0; } }
+  .snow { position: absolute; top: -10px; color: rgba(255,255,255,0.8); font-size: 14px; user-select: none; animation: snowFall linear infinite; }
+  @keyframes snowFall { 0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 0.9; } 90% { opacity: 0.9; } 100% { transform: translateY(105vh) translateX(-40px) rotate(180deg); opacity: 0; } }
+
+  .xmas-header { padding: 28px 24px 16px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(255,215,0,0.12); position: relative; z-index: 10; }
+  .xmas-header-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 50px; padding: 8px 18px; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #ffd700; text-transform: uppercase; backdrop-filter: blur(10px); }
+
+  .xmas-content { flex: 1; padding: 24px 24px 32px; display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 10; }
+
+  .xmas-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .xmas-ring {
+    width: 104px; height: 104px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #e30613, #ffd700, #e30613, #ffd700, #e30613);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; box-shadow: 0 0 40px rgba(227,6,19,0.6); animation: pulse-ring 3s ease-in-out infinite;
   }
-  .ann-anniversary-ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #1a0000; }
-  @keyframes pulse-ring { 0%, 100% { box-shadow: 0 0 40px rgba(227,6,19,0.6); } 50% { box-shadow: 0 0 60px rgba(255,204,0,0.8); } }
-  .ann-25-num { position: relative; z-index: 1; font-size: 40px; font-weight: 900; color: #ffcc00; line-height: 1; }
-  .ann-25-label { position: relative; z-index: 1; font-size: 12px; font-weight: 600; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
-  .ann-hero-title { font-size: 28px; font-weight: 800; color: #fff; line-height: 1.3; text-align: center; }
-  .ann-gold { background: linear-gradient(90deg, #ffcc00, #ffaa00, #ffcc00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .ann-hero-sub { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; text-align: center; max-width: 380px; }
-  .ann-card { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 24px; backdrop-filter: blur(20px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
-  .ann-card-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #fff; }
-  .ann-card-title-icon { font-size: 20px; }
-  .ann-input-wrap { display: flex; align-items: center; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,204,0,0.3); border-radius: 12px; padding: 0 16px; transition: border-color 0.3s, box-shadow 0.3s; }
-  .ann-input-wrap:focus-within { border-color: #ffcc00; box-shadow: 0 0 20px rgba(255,204,0,0.2); }
-  .ann-prefix { color: #ffcc00; font-weight: 700; font-size: 16px; padding-right: 10px; border-right: 1px solid rgba(255,255,255,0.15); margin-right: 10px; user-select: none; }
-  .ann-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 16px; padding: 16px 0; letter-spacing: 1px; min-width: 0; }
-  .ann-input::placeholder { color: rgba(255,255,255,0.35); font-size: 14px; letter-spacing: 0; }
-  .ann-check-btn { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #e30613, #b00510); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 24px rgba(227,6,19,0.4); letter-spacing: 0.5px; }
-  .ann-check-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(227,6,19,0.6); }
-  .ann-check-btn:disabled { opacity: 0.65; cursor: wait; }
-  .ann-trust-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .ann-trust-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; padding: 8px 16px; font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 600; white-space: nowrap; }
+  .xmas-ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #0d0d2b; }
+  @keyframes pulse-ring { 0%, 100% { box-shadow: 0 0 40px rgba(227,6,19,0.6); } 50% { box-shadow: 0 0 60px rgba(255,215,0,0.8); } }
+  .xmas-ring-icon { position: relative; z-index: 1; font-size: 40px; line-height: 1; }
+  .xmas-ring-label { position: relative; z-index: 1; font-size: 11px; font-weight: 700; color: #ffd700; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+  .xmas-hero-title { font-family: 'Syne', sans-serif; font-size: 27px; font-weight: 800; color: #fff; line-height: 1.3; text-align: center; }
+  .xmas-gold { background: linear-gradient(90deg, #ffd700, #ffaa00, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .xmas-hero-sub { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.6; text-align: center; max-width: 380px; }
+
+  .xmas-banner {
+    background: linear-gradient(135deg, #7a0000 0%, #c0001a 60%, #e8001f 100%);
+    border-radius: 16px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 4px 20px rgba(192,0,26,0.35);
+    border: 1px solid rgba(255,215,0,0.25);
+    position: relative; overflow: hidden;
+  }
+  .xmas-banner::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, #ffd700, #ffaa00); }
+  .xmas-banner-icon { font-size: 28px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,215,0,0.5)); }
+  .xmas-banner-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; color: #ffd700; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .xmas-banner-sub { font-size: 12px; color: rgba(255,255,255,0.85); line-height: 1.4; }
+  .xmas-banner-sub strong { color: #ffffff; font-size: 14px; font-weight: 700; }
+
+  .xmas-card {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15); border-radius: 20px;
+    padding: 22px; backdrop-filter: blur(20px);
+    display: flex; flex-direction: column; gap: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .xmas-card-title { display: flex; align-items: center; gap: 8px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+  .xmas-card-title-icon { font-size: 20px; }
+
+  .xmas-input-wrap { display: flex; align-items: center; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,215,0,0.3); border-radius: 12px; padding: 0 16px; transition: border-color 0.3s, box-shadow 0.3s; }
+  .xmas-input-wrap:focus-within { border-color: #ffd700; box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+  .xmas-prefix { color: #ffd700; font-weight: 700; font-size: 16px; padding-right: 10px; border-right: 1px solid rgba(255,255,255,0.15); margin-right: 10px; user-select: none; display: flex; align-items: center; gap: 6px; }
+  .xmas-flag { font-size: 18px; line-height: 1; }
+  .xmas-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 16px; font-weight: 500; padding: 16px 0; letter-spacing: 1px; min-width: 0; }
+  .xmas-input::placeholder { color: rgba(255,255,255,0.35); font-size: 14px; letter-spacing: 0; font-weight: 400; }
+
+  .xmas-btn { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #e30613, #b00510); color: #fff; font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 24px rgba(227,6,19,0.45); letter-spacing: 0.06em; text-transform: uppercase; }
+  .xmas-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(227,6,19,0.6); }
+  .xmas-btn:disabled { opacity: 0.65; cursor: wait; }
+
+  .xmas-trust-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .xmas-trust-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,215,0,0.15); border-radius: 50px; padding: 8px 16px; font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 600; white-space: nowrap; }
+
+  .xmas-footer { padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,215,0,0.1); position: relative; z-index: 10; }
+  .xmas-footer img { height: 26px; width: auto; opacity: 0.5; filter: brightness(0) invert(1); }
+  .xmas-footer-text { font-size: 12px; color: rgba(255,255,255,0.45); text-align: center; font-weight: 500; }
 
   /* MODAL */
-  .ann-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; animation: fadeIn 0.4s ease; }
-  .ann-modal-bg.show { display: flex; }
+  .xmas-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; animation: fadeIn 0.4s ease; }
+  .xmas-modal-bg.show { display: flex; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .ann-modal { width: 100%; max-width: 440px; background: linear-gradient(135deg, #2d0000 0%, #1a0000 100%); border: 1px solid rgba(255,204,0,0.3); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(227,6,19,0.3); animation: slideUp 0.4s ease; }
+  .xmas-modal { width: 100%; max-width: 440px; background: linear-gradient(135deg, #1a1a3e 0%, #0d0d2b 100%); border: 1px solid rgba(255,215,0,0.35); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(227,6,19,0.3); animation: slideUp 0.4s ease; }
   @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  .ann-modal-header--minimal { display: flex; justify-content: center; align-items: center; padding: 18px 24px; background: rgba(255,204,0,0.05); border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .ann-25-badge-sm { color: #ffcc00; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-  .ann-claimed-body { padding: 32px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-  .ann-claimed-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #00c853, #009624); display: flex; align-items: center; justify-content: center; font-size: 42px; color: #fff; font-weight: 900; box-shadow: 0 0 40px rgba(0,200,83,0.6); animation: pulse-success 2s ease-in-out infinite; }
+  .xmas-modal-header { display: flex; justify-content: center; align-items: center; padding: 18px 24px; background: rgba(255,215,0,0.05); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .xmas-modal-badge { color: #ffd700; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .xmas-modal-body { padding: 32px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .xmas-modal-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #00c853, #009624); display: flex; align-items: center; justify-content: center; font-size: 42px; color: #fff; font-weight: 900; box-shadow: 0 0 40px rgba(0,200,83,0.6); animation: pulse-success 2s ease-in-out infinite; }
   @keyframes pulse-success { 0%, 100% { box-shadow: 0 0 40px rgba(0,200,83,0.6); } 50% { box-shadow: 0 0 60px rgba(0,200,83,0.9); } }
-  .ann-claimed-title { font-size: 26px; font-weight: 800; color: #fff; line-height: 1.2; }
-  .ann-claimed-msg { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; max-width: 340px; }
-  .ann-claimed-msg strong { color: #c0001a; font-weight: 800; }
-  .ann-claimed-ref { width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,204,0,0.2); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left; margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-  .ann-claimed-ref strong { font-size: 15px; color: #ffcc00; font-weight: 800; letter-spacing: 1.5px; text-transform: none; font-family: 'Courier New', monospace; }
-  .ann-claim-btn { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #e30613, #b00510); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 24px rgba(227,6,19,0.4); letter-spacing: 0.3px; margin-top: 8px; }
-  .ann-claim-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(227,6,19,0.6); }
-  .ann-close-final-btn { width: 100%; padding: 14px; border: none; background: transparent; color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 600; cursor: pointer; transition: color 0.3s; }
-  .ann-close-final-btn:hover { color: rgba(255,255,255,0.8); }
-  .confetti-piece { position: absolute; width: 10px; height: 10px; top: -20px; opacity: 0; animation: confetti-fall linear forwards; }
-  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+  .xmas-modal-title { font-family: 'Syne', sans-serif; font-size: 25px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .xmas-modal-msg { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; max-width: 340px; }
+  .xmas-modal-msg strong { color: #ffd700; font-weight: 800; }
+  .xmas-modal-ref { width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left; margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .xmas-modal-ref strong { font-size: 15px; color: #ffd700; font-weight: 800; letter-spacing: 1.5px; text-transform: none; font-family: 'Courier New', monospace; }
+  .xmas-modal-btn { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #e30613, #b00510); color: #fff; font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 24px rgba(227,6,19,0.45); letter-spacing: 0.03em; margin-top: 8px; }
+  .xmas-modal-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(227,6,19,0.6); }
+  .xmas-modal-close { width: 100%; padding: 14px; border: none; background: transparent; color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 600; cursor: pointer; transition: color 0.3s; }
+  .xmas-modal-close:hover { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 480px) {
+    .xmas-container { box-shadow: none; }
+    .xmas-header { padding: 24px 20px 16px; }
+    .xmas-content { padding: 20px 20px 28px; }
+    .xmas-hero-title { font-size: 24px; }
+    .xmas-ring { width: 92px; height: 92px; }
+    .xmas-ring-icon { font-size: 34px; }
+    .xmas-modal-title { font-size: 22px; }
+  }
 </style>
 </head>
 <body>
 <div id="root">
-  <div class="ann-root">
-    <div class="ann-blob ann-blob-1"></div>
-    <div class="ann-blob ann-blob-2"></div>
-    <div class="ann-blob ann-blob-3"></div>
-    <div class="ann-confetti-layer" id="confettiLayer"></div>
-    <div class="ann-inner">
-      <div class="ann-logo-bar">
-        <img alt="Airtel" class="ann-logo" src="https://cdn-webportal.airtelstream.net/website/zambia/assets/images/logo.svg">
-        <div class="ann-logo-divider"></div>
-        <span class="ann-25-badge">25 ans ensemble</span>
-      </div>
-      <div class="ann-hero">
-        <div class="ann-anniversary-ring">
-          <div class="ann-25-num">25</div>
-          <div class="ann-25-label">Ans</div>
+  <div class="xmas-container">
+    <div class="xmas-stars" id="starField"></div>
+
+    <header class="xmas-header">
+      <div class="xmas-header-badge">🎄 Christmas Offers · Limited Time</div>
+    </header>
+
+    <main class="xmas-content">
+      <div class="xmas-hero">
+        <div class="xmas-ring">
+          <div class="xmas-ring-icon">🎁</div>
+          <div class="xmas-ring-label">Noël</div>
         </div>
-        <h1 class="ann-hero-title">Grande Célébration<br><span class="ann-gold">Airtel DRC 🎉</span></h1>
-        <p class="ann-hero-sub">Pour nos 25 ans, nous offrons des cash prizes exclusifs à nos abonnés fidèles. Vérifiez votre éligibilité maintenant !</p>
+        <h1 class="xmas-hero-title">Grande Célébration<br><span class="xmas-gold">Christmas Offers 🎉</span></h1>
+        <p class="xmas-hero-sub">Pour Noël, nous offrons des cash prizes exclusifs à nos abonnés fidèles. Vérifiez votre éligibilité maintenant !</p>
       </div>
-      <div class="ann-card">
-        <div class="ann-card-title"><span class="ann-card-title-icon">🎁</span> Vérifier mon éligibilité</div>
-        <div class="ann-input-wrap">
-          <span class="ann-prefix">+243</span>
-          <input class="ann-input" id="phoneInput" inputmode="numeric" placeholder="912345678 ou 0912345678" maxlength="10" type="tel" value="">
+
+      <div class="xmas-banner">
+        <div class="xmas-banner-icon">🎅</div>
+        <div>
+          <div class="xmas-banner-title">Christmas Exclusive</div>
+          <div class="xmas-banner-sub">Réclamez votre cadeau de <strong>$1,429</strong></div>
         </div>
-        <button class="ann-check-btn" id="checkBtn" onclick="handleCheck()">🔍 Vérifier mon numéro</button>
       </div>
-      <div class="ann-trust-row">
-        <div class="ann-trust-pill">🔒 Sécurisé</div>
-        <div class="ann-trust-pill">⚡ Résultat instantané</div>
-        <div class="ann-trust-pill">👥 25K gagnants</div>
+
+      <div class="xmas-card">
+        <div class="xmas-card-title"><span class="xmas-card-title-icon">🎁</span> Vérifier mon éligibilité</div>
+        <div class="xmas-input-wrap">
+          <span class="xmas-prefix"><span class="xmas-flag">🇨🇩</span>+243</span>
+          <input class="xmas-input" id="phoneInput" inputmode="numeric" placeholder="912345678 ou 0912345678" maxlength="10" type="tel" value="">
+        </div>
+        <button class="xmas-btn" id="checkBtn" onclick="handleCheck()">🔍 Vérifier mon numéro</button>
       </div>
+
+      <div class="xmas-trust-row">
+        <div class="xmas-trust-pill">🔒 Sécurisé</div>
+        <div class="xmas-trust-pill">⚡ Résultat instantané</div>
+        <div class="xmas-trust-pill">👥 25K gagnants</div>
+      </div>
+    </main>
+
+    <div class="xmas-footer">
+      <div><img alt="Airtel Logo" src="https://cdn-webportal.airtelstream.net/website/zambia/assets/images/logo.svg"></div>
+      <footer class="xmas-footer-text">© 2026 Christmas Offers. Tous droits réservés.</footer>
     </div>
 
     <!-- MODAL -->
-    <div class="ann-modal-bg" id="modalBg">
-      <div class="ann-modal">
-        <div class="ann-modal-header--minimal">
-          <div class="ann-25-badge-sm">Airtel 25 Ans</div>
+    <div class="xmas-modal-bg" id="modalBg">
+      <div class="xmas-modal">
+        <div class="xmas-modal-header">
+          <div class="xmas-modal-badge">🎄 Christmas Offer</div>
         </div>
-        <div class="ann-claimed-body">
-          <div class="ann-claimed-icon">✓</div>
-          <div class="ann-claimed-title">Prix réclamé !</div>
-          <p class="ann-claimed-msg">
+        <div class="xmas-modal-body">
+          <div class="xmas-modal-icon">✓</div>
+          <div class="xmas-modal-title">🎁 Cadeau réclamé !</div>
+          <p class="xmas-modal-msg">
             Connectez-vous à votre compte Airtel Money pour finaliser le transfert de
-            <strong style="color: rgb(192, 0, 26);">$1,429</strong>.
+            <strong>$1,429</strong>.
             Cela ne prend que quelques secondes.
           </p>
-          <div class="ann-claimed-ref">
+          <div class="xmas-modal-ref">
             Référence de transaction
             <strong id="modalRef">AIR-LDMT-6936</strong>
           </div>
-          <button class="ann-claim-btn" id="modalClaimBtn">🔐 Se connecter pour recevoir le prix</button>
-          <button class="ann-close-final-btn" id="modalCloseBtn">Plus tard</button>
+          <button class="xmas-modal-btn" id="modalClaimBtn">🔐 Se connecter pour recevoir le cadeau</button>
+          <button class="xmas-modal-close" id="modalCloseBtn">Plus tard</button>
         </div>
       </div>
     </div>
@@ -138,24 +205,30 @@
 </div>
 
 <script>
-  /* CONFETTI */
-  const confettiLayer = document.getElementById('confettiLayer');
-  const confettiColors = ['#e30613', '#ffcc00', '#ffffff', '#00c853', '#ffaa00'];
-  function createConfetti() {
-    const piece = document.createElement('div');
-    piece.classList.add('confetti-piece');
-    piece.style.left = Math.random() * 100 + '%';
-    piece.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
-    piece.style.width = (Math.random() * 8 + 6) + 'px';
-    piece.style.height = (Math.random() * 8 + 6) + 'px';
-    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
-    piece.style.animationDelay = Math.random() * 0.5 + 's';
-    confettiLayer.appendChild(piece);
-    setTimeout(() => piece.remove(), 5000);
-  }
-  setInterval(createConfetti, 300);
-  for (let i = 0; i < 30; i++) setTimeout(createConfetti, i * 80);
+  /* FALLING STARS + SNOWFLAKES */
+  (function () {
+    const field = document.getElementById('starField');
+    if (!field) return;
+    const STAR_COUNT = 60, SNOW_COUNT = 25;
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function createStar() {
+      const el = document.createElement('span'); el.className = 'star';
+      const roll = Math.random();
+      if (roll > 0.75) el.classList.add('gold'); else if (roll > 0.55) el.classList.add('red');
+      if (Math.random() > 0.7) el.classList.add('big');
+      el.style.left = rand(0, 100) + '%'; el.style.animationDuration = rand(4, 10) + 's'; el.style.animationDelay = rand(0, 8) + 's';
+      field.appendChild(el);
+    }
+    function createSnow() {
+      const el = document.createElement('span'); el.className = 'snow';
+      el.textContent = Math.random() > 0.5 ? '❄' : '❅';
+      el.style.left = rand(0, 100) + '%'; el.style.fontSize = rand(10, 20) + 'px';
+      el.style.animationDuration = rand(8, 16) + 's'; el.style.animationDelay = rand(0, 10) + 's';
+      field.appendChild(el);
+    }
+    for (let i = 0; i < STAR_COUNT; i++) createStar();
+    for (let i = 0; i < SNOW_COUNT; i++) createSnow();
+  })();
 
   /* PHONE INPUT — digits only */
   const phoneInput = document.getElementById('phoneInput');
