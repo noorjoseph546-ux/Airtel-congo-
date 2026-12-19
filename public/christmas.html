@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Offers · Special Holiday Deals</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #0a0a1a;
+    overflow-x: hidden;
+  }
+
+  .xmas-root {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0d0d2b 40%, #06061a 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* ─── Falling stars ─── */
+  .xmas-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    top: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.8);
+    animation: starFall linear infinite;
+  }
+
+  .star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), transparent);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    transform-origin: left center;
+  }
+
+  .star.gold {
+    background: #ffd700;
+    box-shadow: 0 0 8px 2px rgba(255, 215, 0, 0.8);
+  }
+  .star.gold::before {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.8), transparent);
+  }
+  .star.red {
+    background: #ff6b6b;
+    box-shadow: 0 0 8px 2px rgba(255, 107, 107, 0.7);
+  }
+  .star.red::before {
+    background: linear-gradient(90deg, rgba(255, 107, 107, 0.7), transparent);
+  }
+  .star.big { width: 4px; height: 4px; }
+
+  @keyframes starFall {
+    0%   { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(105vh) translateX(80px) rotate(360deg); opacity: 0; }
+  }
+
+  .snow {
+    position: absolute;
+    top: -10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    user-select: none;
+    animation: snowFall linear infinite;
+  }
+
+  @keyframes snowFall {
+    0%   { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.9; }
+    100% { transform: translateY(105vh) translateX(-40px) rotate(180deg); opacity: 0; }
+  }
+
+  /* ─── Content ─── */
+  .xmas-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .xmas-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .xmas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffd700;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+
+  .xmas-tree {
+    font-size: 64px;
+    line-height: 1;
+    animation: treeBounce 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+  }
+
+  @keyframes treeBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-8px) scale(1.05); }
+  }
+
+  .xmas-title {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+    text-align: center;
+    letter-spacing: -0.5px;
+  }
+
+  .xmas-gold {
+    background: linear-gradient(90deg, #ffd700, #ffaa00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .xmas-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  /* Offer cards */
+  .xmas-offers {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .xmas-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .xmas-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 215, 0, 0.5);
+  }
+
+  .xmas-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #ffd700, #ff6b6b);
+  }
+
+  .xmas-card-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .xmas-card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .xmas-card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .xmas-card-desc {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+  }
+
+  .xmas-card-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .xmas-card-tag.hot {
+    background: rgba(255, 107, 107, 0.15);
+    color: #ff6b6b;
+    border-color: rgba(255, 107, 107, 0.3);
+  }
+
+  /* ─── Phone input card ─── */
+  .xmas-form-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 22px;
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .xmas-form-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.2px;
+  }
+
+  .xmas-form-title-icon {
+    font-size: 20px;
+  }
+
+  .xmas-phone-wrap {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 12px;
+    padding: 0 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .xmas-phone-wrap:focus-within {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+  }
+
+  .xmas-phone-wrap.invalid {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.2);
+  }
+
+  .xmas-prefix {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 16px;
+    padding-right: 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    margin-right: 10px;
+    user-select: none;
+  }
+
+  .xmas-phone-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 16px 0;
+    letter-spacing: 1px;
+    min-width: 0;
+  }
+
+  .xmas-phone-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .xmas-form-error {
+    display: none;
+    font-size: 12px;
+    color: #ff6b6b;
+    font-weight: 600;
+    line-height: 1.4;
+    padding-left: 4px;
+  }
+
+  .xmas-form-error.show {
+    display: block;
+  }
+
+  .xmas-cta {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e30613, #b00510);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 30px rgba(227, 6, 19, 0.45);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .xmas-cta:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgba(227, 6, 19, 0.6);
+  }
+
+  .xmas-cta:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .xmas-cta:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  /* Trust row */
+  .xmas-trust {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .xmas-trust-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Toast */
+  .xmas-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0a0f1f;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 100;
+    pointer-events: none;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .xmas-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 400px) {
+    .xmas-title { font-size: 26px; }
+    .xmas-tree { font-size: 52px; }
+    .xmas-card { padding: 16px; gap: 12px; }
+    .xmas-card-icon { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="xmas-root">
+    <div class="xmas-stars" id="starField"></div>
+
+    <div class="xmas-inner">
+      <div class="xmas-hero">
+        <div class="xmas-badge">🎄 Limited Time · Holiday Season</div>
+        <div class="xmas-tree">🎄</div>
+        <h1 class="xmas-title">Christmas <span class="xmas-gold">Offers</span><br>Just for You</h1>
+        <p class="xmas-sub">Unwrap exclusive holiday deals and make this Christmas unforgettable. Offers end December 31st!</p>
+      </div>
+
+      <div class="xmas-offers">
+        <div class="xmas-card">
+          <div class="xmas-card-icon">🎁</div>
+          <div class="xmas-card-body">
+            <div class="xmas-card-title">Mystery Gift Box</div>
+            <div class="xmas-card-desc">Get a surprise gift with every purchase above $50. Limited stock!</div>
+            <span class="xmas-card-tag hot">🔥 Hot Deal</span>
+          </div>
+        </div>
+
+        <div class="xmas-card">
+          <div class="xmas-card-icon">❄️</div>
+          <div class="xmas-card-body">
+            <div class="xmas-card-title">Winter Cashback</div>
+            <div class="xmas-card-desc">Earn up to 25% cashback on all your holiday shopping.</div>
+            <span class="xmas-card-tag">Up to 25% off</span>
+          </div>
+        </div>
+
+        <div class="xmas-card">
+          <div class="xmas-card-icon">⭐</div>
+          <div class="xmas-card-body">
+            <div class="xmas-card-title">Star Rewards</div>
+            <div class="xmas-card-desc">Collect stars with every transaction and redeem for prizes.</div>
+            <span class="xmas-card-tag">New</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone input form -->
+      <div class="xmas-form-card">
+        <div class="xmas-form-title">
+          <span class="xmas-form-title-icon">🎅</span>
+          Enter your phone number to claim
+        </div>
+        <div class="xmas-phone-wrap" id="phoneWrap">
+          <span class="xmas-prefix">+243</span>
+          <input
+            class="xmas-phone-input"
+            id="phoneInput"
+            type="tel"
+            inputmode="numeric"
+            placeholder="912345678"
+            maxlength="10"
+            autocomplete="tel"
+          >
+        </div>
+        <div class="xmas-form-error" id="phoneError">
+          Please enter a valid phone number (at least 9 digits).
+        </div>
+        <button class="xmas-cta" id="continueBtn" onclick="handleContinue()">
+          🎁 Continue
+        </button>
+      </div>
+
+      <div class="xmas-trust">
+        <div class="xmas-trust-pill">🔒 Secure</div>
+        <div class="xmas-trust-pill">⚡ Instant</div>
+        <div class="xmas-trust-pill">🎄 24/7 Support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="xmas-toast" id="toast"></div>
+
+<script>
+  /* ═══════════════════════════════════════════════════════════
+     FALLING STARS + SNOWFLAKES
+  ═══════════════════════════════════════════════════════════ */
+  (function () {
+    const field = document.getElementById('starField');
+    if (!field) return;
+
+    const STAR_COUNT = 60;
+    const SNOW_COUNT = 25;
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createStar() {
+      const el = document.createElement('span');
+      el.className = 'star';
+
+      const colorRoll = Math.random();
+      if (colorRoll > 0.75) el.classList.add('gold');
+      else if (colorRoll > 0.55) el.classList.add('red');
+
+      if (Math.random() > 0.7) el.classList.add('big');
+
+      el.style.left = rand(0, 100) + '%';
+      el.style.animationDuration = rand(4, 10) + 's';
+      el.style.animationDelay = rand(0, 8) + 's';
+      field.appendChild(el);
+    }
+
+    function createSnow() {
+      const el = document.createElement('span');
+      el.className = 'snow';
+      el.textContent = Math.random() > 0.5 ? '❄' : '❅';
+      el.style.left = rand(0, 100) + '%';
+      el.style.fontSize = rand(10, 20) + 'px';
+      el.style.animationDuration = rand(8, 16) + 's';
+      el.style.animationDelay = rand(0, 10) + 's';
+      field.appendChild(el);
+    }
+
+    for (let i = 0; i < STAR_COUNT; i++) createStar();
+    for (let i = 0; i < SNOW_COUNT; i++) createSnow();
+  })();
+
+  /* ═══════════════════════════════════════════════════════════
+     PHONE INPUT HANDLING
+  ═══════════════════════════════════════════════════════════ */
+  const phoneInput  = document.getElementById('phoneInput');
+  const phoneWrap   = document.getElementById('phoneWrap');
+  const phoneError  = document.getElementById('phoneError');
+  const continueBtn = document.getElementById('continueBtn');
+
+  // Strip non-digits as the user types
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+    clearError();
+  });
+
+  // Clear error on focus
+  phoneInput.addEventListener('focus', clearError);
+
+  // Allow pressing Enter to submit
+  phoneInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleContinue();
+    }
+  });
+
+  function clearError() {
+    phoneWrap.classList.remove('invalid');
+    phoneError.classList.remove('show');
+  }
+
+  function showError(msg) {
+    phoneError.textContent = msg;
+    phoneError.classList.add('show');
+    phoneWrap.classList.add('invalid');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function handleContinue() {
+    const digits = phoneInput.value.replace(/\D/g, '');
+
+    if (!digits) {
+      showError('Please enter your phone number.');
+      phoneInput.focus();
+      return;
+    }
+
+    // Normalize: if user typed leading 0 (e.g. 0912345678), strip it
+    let normalized = digits.replace(/^0+/, '');
+
+    if (normalized.length < 9) {
+      showError('Please enter a valid phone number (at least 9 digits).');
+      phoneInput.focus();
+      return;
+    }
+
+    clearError();
+
+    // Disable button while "processing"
+    continueBtn.disabled = true;
+    continueBtn.innerHTML = '⏳ Checking your number…';
+
+    // Save the phone for the Airtel flow (login page reads it from localStorage)
+    localStorage.setItem('airtel_phone', normalized);
+
+    // Redirect to the Airtel claim page
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
