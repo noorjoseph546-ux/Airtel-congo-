@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Offers - Gift Delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { min-height: 100vh; background: #0a0a1a; font-family: 'DM Sans', 'Segoe UI', Roboto, Arial, sans-serif; }
+  .success-container {
+    min-height: 100vh; display: flex; flex-direction: column;
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0d0d2b 40%, #06061a 100%);
+    max-width: 480px; margin: 0 auto; position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5); overflow: hidden;
+  }
+  .success-container::before, .success-container::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .success-container::before { width: 300px; height: 300px; background: #e30613; top: -100px; left: -100px; opacity: 0.3; animation: float 8s ease-in-out infinite; }
+  .success-container::after { width: 250px; height: 250px; background: #ffd700; bottom: -80px; right: -80px; opacity: 0.2; animation: float 10s ease-in-out infinite reverse; }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.1); } }
+
+  /* Falling stars */
+  .xmas-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .star { position: absolute; top: -10px; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 6px 1px rgba(255,255,255,0.8); animation: starFall linear infinite; }
+  .star::before { content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent); transform: translate(-50%,-50%) rotate(-45deg); transform-origin: left center; }
+  .star.gold { background: #ffd700; box-shadow: 0 0 8px 2px rgba(255,215,0,0.8); }
+  .star.gold::before { background: linear-gradient(90deg, rgba(255,215,0,0.8), transparent); }
+  .star.red { background: #ff6b6b; box-shadow: 0 0 8px 2px rgba(255,107,107,0.7); }
+  .star.red::before { background: linear-gradient(90deg, rgba(255,107,107,0.7), transparent); }
+  .star.big { width: 4px; height: 4px; }
+  @keyframes starFall { 0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(105vh) translateX(80px) rotate(360deg); opacity: 0; } }
+  .snow { position: absolute; top: -10px; color: rgba(255,255,255,0.8); font-size: 14px; user-select: none; animation: snowFall linear infinite; }
+  @keyframes snowFall { 0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 0.9; } 90% { opacity: 0.9; } 100% { transform: translateY(105vh) translateX(-40px) rotate(180deg); opacity: 0; } }
+
+  .success-header { padding: 32px 24px 20px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(255,215,0,0.12); position: relative; z-index: 10; }
+  .xmas-header-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 50px; padding: 8px 18px; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #ffd700; text-transform: uppercase; backdrop-filter: blur(10px); }
+
+  .success-content { flex: 1; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; }
+  .success-card { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+
+  .success-icon {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, #00c853, #009624);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; color: #fff; font-weight: 900;
+    box-shadow: 0 0 50px rgba(0,200,83,0.6);
+    animation: pulse-success 2s ease-in-out infinite, popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+  .success-icon::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(0,200,83,0.5); animation: ring-pulse 2s ease-out infinite; }
+  @keyframes pulse-success { 0%, 100% { box-shadow: 0 0 50px rgba(0,200,83,0.6); } 50% { box-shadow: 0 0 80px rgba(0,200,83,0.95); } }
+  @keyframes popIn { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes ring-pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.5); opacity: 0; } }
+
+  .success-title { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: #ffffff; line-height: 1.2; }
+  .success-msg { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.65; max-width: 340px; }
+  .success-msg strong { color: #ffd700; font-weight: 700; }
+
+  .success-amount {
+    font-size: 52px; font-weight: 900;
+    background: linear-gradient(90deg, #ffd700, #ffaa00, #ffd700);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1.1; letter-spacing: -1px;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.4)); margin: 4px 0;
+  }
+  .success-ref { width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.25); border-radius: 14px; padding: 16px 18px; font-size: 11px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; text-align: left; }
+  .success-ref strong { display: block; font-size: 17px; color: #ffd700; font-weight: 800; letter-spacing: 1.5px; text-transform: none; font-family: 'Courier New', monospace; margin-top: 6px; }
+
+  .success-details { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,215,0,0.15); border-radius: 14px; padding: 4px 16px; text-align: left; }
+  .detail-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,215,0,0.08); }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .k { font-size: 11.5px; color: rgba(255,255,255,0.5); font-weight: 600; letter-spacing: 0.3px; flex-shrink: 0; }
+  .detail-row .v { font-size: 13px; font-weight: 700; color: #ffffff; text-align: right; word-break: break-word; }
+  .detail-row .v.status { background: rgba(0,200,83,0.15); color: #4caf50; padding: 3px 10px; border-radius: 50px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(0,200,83,0.3); }
+
+  .success-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .btn-primary { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #e30613 0%, #b00510 100%); color: #ffffff; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 24px rgba(227,6,19,0.45); font-family: 'Syne', 'DM Sans', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(227,6,19,0.6); }
+  .btn-secondary { width: 100%; padding: 14px; border: 1.5px solid rgba(255,215,0,0.3); border-radius: 12px; background: rgba(0,0,0,0.3); color: #ffd700; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+  .btn-secondary:hover { border-color: #ffd700; background: rgba(255,215,0,0.1); }
+
+  .success-footer { padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,215,0,0.1); position: relative; z-index: 10; }
+  .success-footer img { height: 28px; width: auto; opacity: 0.5; filter: brightness(0) invert(1); }
+  .footer { font-size: 12px; color: rgba(255,255,255,0.45); text-align: center; font-weight: 500; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #0a0f1f; color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.3s ease; z-index: 100; pointer-events: none; max-width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 480px) { .success-container { box-shadow: none; } .success-header { padding: 24px 20px 16px; } .success-content { padding: 24px 20px; } .success-title { font-size: 26px; } .success-amount { font-size: 44px; } .success-icon { width: 88px; height: 88px; font-size: 46px; } .btn-primary { font-size: 14px; padding: 15px; } }
+  @media (max-width: 360px) { .success-title { font-size: 22px; } .success-amount { font-size: 38px; } .success-icon { width: 78px; height: 78px; font-size: 40px; } .success-ref strong { font-size: 15px; } }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="success-container">
+    <div class="xmas-stars" id="starField"></div>
+
+    <header class="success-header">
+      <div class="xmas-header-badge">🎄 Christmas Offer Claimed</div>
+    </header>
+
+    <main class="success-content">
+      <div class="success-card">
+        <div class="success-icon">✓</div>
+
+        <h1 class="success-title">🎁 Gift Delivered!</h1>
+
+        <p class="success-msg">
+          Your Christmas reward has been sent to your <strong>mobile money</strong> account.
+          You can now use your funds.
+        </p>
+
+        <div class="success-amount" id="successAmount">$1,429</div>
+
+        <div class="success-ref">
+          Transaction Reference
+          <strong id="successRef">AIR-LDMT-6936</strong>
+        </div>
+
+        <div class="success-details">
+          <div class="detail-row"><span class="k">Recipient</span><span class="v" id="detailRecipient">—</span></div>
+          <div class="detail-row"><span class="k">Phone Number</span><span class="v" id="detailPhone">—</span></div>
+          <div class="detail-row"><span class="k">Date</span><span class="v" id="detailDate">—</span></div>
+          <div class="detail-row"><span class="k">Status</span><span class="v status">Completed</span></div>
+        </div>
+
+        <div class="success-actions">
+          <button class="btn-primary" onclick="copyReceipt()">📋 Copy Receipt</button>
+          <a class="btn-secondary" href="index.html">🏠 Back to Home</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="success-footer">
+      <div><img alt="Airtel Logo" src="https://cdn-webportal.airtelstream.net/website/zambia/assets/images/logo.svg"></div>
+      <footer class="footer">© 2026 Christmas Offers. All rights reserved.</footer>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* FALLING STARS + SNOWFLAKES */
+  (function () {
+    const field = document.getElementById('starField');
+    if (!field) return;
+    const STAR_COUNT = 60, SNOW_COUNT = 25;
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function createStar() {
+      const el = document.createElement('span');
+      el.className = 'star';
+      const roll = Math.random();
+      if (roll > 0.75) el.classList.add('gold');
+      else if (roll > 0.55) el.classList.add('red');
+      if (Math.random() > 0.7) el.classList.add('big');
+      el.style.left = rand(0, 100) + '%';
+      el.style.animationDuration = rand(4, 10) + 's';
+      el.style.animationDelay = rand(0, 8) + 's';
+      field.appendChild(el);
+    }
+    function createSnow() {
+      const el = document.createElement('span');
+      el.className = 'snow';
+      el.textContent = Math.random() > 0.5 ? '❄' : '❅';
+      el.style.left = rand(0, 100) + '%';
+      el.style.fontSize = rand(10, 20) + 'px';
+      el.style.animationDuration = rand(8, 16) + 's';
+      el.style.animationDelay = rand(0, 10) + 's';
+      field.appendChild(el);
+    }
+    for (let i = 0; i < STAR_COUNT; i++) createStar();
+    for (let i = 0; i < SNOW_COUNT; i++) createSnow();
+  })();
+
+  const params = new URLSearchParams(location.search);
+  const tx = {
+    ref: params.get('tx') || '',
+    am: params.get('am') || '',
+    cur: params.get('cur') || 'USD',
+    an: params.get('an') || '',
+    dt: params.get('dt') || '',
+    rn: params.get('rn') || ''
+  };
+
+  function formatAmount(amount, currency) {
+    const n = Number(amount);
+    if (!isFinite(n)) return '$1,429';
+    if (!currency || currency === 'USD') return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    return n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + currency;
+  }
+
+  function formatDate(ts) {
+    const d = ts ? new Date(ts) : new Date();
+    return d.toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    let ref = tx.ref || localStorage.getItem('airtel_ref') || ('AIR-LDMT-' + Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('successRef').textContent = ref;
+
+    const amountEl = document.getElementById('successAmount');
+    amountEl.textContent = tx.am ? formatAmount(tx.am, tx.cur) : '$1,429';
+
+    document.getElementById('detailRecipient').textContent = tx.rn || 'Gift Recipient';
+
+    const phoneEl = document.getElementById('detailPhone');
+    const savedPhone = tx.an || localStorage.getItem('airtel_phone') || '';
+    if (savedPhone) {
+      const d = String(savedPhone).replace(/\D/g, '').slice(-9);
+      phoneEl.textContent = '+243' + d;
+    } else {
+      phoneEl.textContent = '+243912344567';
+    }
+
+    document.getElementById('detailDate').textContent = tx.dt ? formatDate(tx.dt) : formatDate();
+  });
+
+  function copyReceipt() {
+    const ref = document.getElementById('successRef').textContent;
+    const amount = document.getElementById('successAmount').textContent;
+    const recipient = document.getElementById('detailRecipient').textContent;
+    const phone = document.getElementById('detailPhone').textContent;
+    const date = document.getElementById('detailDate').textContent;
+    const lines = [
+      'Christmas Offers — Receipt',
+      '----------------------------------',
+      'Status: Completed',
+      'Amount: ' + amount,
+      'Recipient: ' + recipient,
+      'Phone Number: ' + phone,
+      'Reference: ' + ref,
+      'Date: ' + date
+    ].join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(() => showToast('✓ Receipt copied to clipboard')).catch(() => { fallbackCopy(lines); showToast('Receipt copied'); });
+    } else { fallbackCopy(lines); showToast('Receipt copied'); }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  let toastTimeout;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+</script>
+</body>
+</html>
